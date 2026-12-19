@@ -1,0 +1,39 @@
+﻿{% autoescape true %}
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Привітання</title>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 640px;
+            margin: 60px auto;
+            padding: 24px;
+            background: #f5f7fa;
+            color: #1f2937;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        }
+        h1 { color: #2563eb; margin-top: 0; }
+        a {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 14px;
+            background: #2563eb;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        a:hover { background: #1d4ed8; }
+    </style>
+</head>
+<body>
+    <h1>Вітаємо, {{ name }}!</h1>
+    <p>Цю сторінку сформовано на сервері з шаблону Jinja2.</p>
+    <p>Передача імені відбувається через динамічний маршрут Flask.</p>
+    <a href="{{ url_for('index') }}">На головну</a>
+</body>
+</html>
+{% endautoescape %}
