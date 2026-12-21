@@ -1,4 +1,6 @@
-﻿from flask import Flask, render_template
+﻿import os
+import sqlite3
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -18,6 +20,23 @@ def info():
 @app.route("/hello/<name>")
 def hello(name):
     return render_template("hello.html.j2", name=name)
+
+
+@app.get("/hello2")
+def hello2():
+    name = request.args.get("name", "Гість")
+    return render_template("hello.html.j2", name=name)
+
+
+@app.get("/students")
+def students():
+    db_path = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "points – копія.db")
+    )
+    con = sqlite3.connect(db_path)
+    rows = con.execute("SELECT id, name FROM student").fetchall()
+    con.close()
+    return render_template("students.html.j2", students=rows)
 
 
 if __name__ == "__main__":

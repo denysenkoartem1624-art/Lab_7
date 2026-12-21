@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Студенти</title>
+</head>
+<body>
+  <h1>Список студентів</h1>
+  <ul>
+    {% for sid, name in students %}
+      <li>ID {{ sid }}: {{ name }}</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
